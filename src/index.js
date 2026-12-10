@@ -42,7 +42,10 @@ client.on(Events.GuildMemberAdd, async (member) => {
   const channelId = config.discord.welcomeChannelId;
   if (!channelId) return; // desativado se WELCOME_CHANNEL_ID estiver vazio
   try {
-    const channel = await member.client.channels.fetch(channelId).catch(() => null);
+    const channel = await member.client.channels.fetch(channelId).catch((e) => {
+      console.error(`Boas-vindas: não consegui acessar o canal WELCOME_CHANNEL_ID="${channelId}":`, e.message);
+      return null;
+    });
     if (!channel) return;
     await channel.send({ content: `<@${member.id}>`, embeds: [welcomeEmbed(member)] });
   } catch (e) {
